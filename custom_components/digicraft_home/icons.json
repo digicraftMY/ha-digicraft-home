@@ -1,0 +1,33 @@
+{
+  "entity": {
+    "button": {
+      "gate_open": {
+        "default": "mdi:gate-open"
+      },
+      "gate_close": {
+        "default": "mdi:gate"
+      },
+      "gate_stop": {
+        "default": "mdi:stop"
+      },
+      "gate_open_left": {
+        "default": "mdi:gate-arrow-left"
+      },
+      "gate_open_right": {
+        "default": "mdi:gate-arrow-right"
+      },
+      "lamp_on": {
+        "default": "mdi:lightbulb-on"
+      },
+      "lamp_off": {
+        "default": "mdi:lightbulb-off"
+      },
+      "alarm_on": {
+        "default": "mdi:alarm-light"
+      },
+      "alarm_off": {
+        "default": "mdi:alarm-light-off"
+      }
+    }
+  }
+}

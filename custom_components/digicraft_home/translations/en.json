@@ -1,0 +1,190 @@
+{
+  "config": {
+    "flow_title": "IoTHub {name}",
+    "step": {
+      "user": {
+        "title": "Add an IoTHub v2",
+        "description": "The local API must be on. To turn it on, restart the hub, then press its reset button 5 times quickly within 5 minutes. This also resets the confirmation key to the default.",
+        "menu_options": {
+          "discover": "Find the hub automatically",
+          "manual": "Enter the IP address and key"
+        }
+      },
+      "discover": {
+        "title": "Choose a hub",
+        "description": "Home Assistant tries the default confirmation key first, and asks for the key if it was changed.",
+        "data": {
+          "hub": "Hub"
+        }
+      },
+      "not_found": {
+        "title": "No new hub found",
+        "description": "Check that the local API is on, and that the hub and Home Assistant are on the same network. To turn the local API on, restart the hub, then press its reset button 5 times quickly within 5 minutes.",
+        "menu_options": {
+          "discover": "Search again",
+          "manual": "Enter the IP address and key"
+        }
+      },
+      "manual": {
+        "title": "Enter the hub details",
+        "data": {
+          "host": "IP address",
+          "confirmation_key": "Confirmation key"
+        },
+        "data_description": {
+          "host": "Shown in the Digicraft Home app under Settings > Device Management. A hostname such as digicraft-123abc.local also works.",
+          "confirmation_key": "Leave empty to use the default key."
+        }
+      },
+      "discovery_confirm": {
+        "title": "IoTHub {name}",
+        "description": "Add the IoTHub v2 at {host} to Home Assistant? The default confirmation key is tried first."
+      },
+      "key": {
+        "title": "Enter the confirmation key",
+        "description": "IoTHub {name} at {host} needs its current confirmation key. If you no longer have it, restart the hub, then press its reset button 5 times quickly within 5 minutes to go back to the default key.",
+        "data": {
+          "confirmation_key": "Confirmation key"
+        },
+        "data_description": {
+          "confirmation_key": "Leave empty to use the default key."
+        }
+      },
+      "safety": {
+        "title": "Gate safety and terms of use",
+        "description": "A moving gate can cause injury or damage. Before you open or close it, check that the area is clear of people, pets and vehicles.\n\nIf you use automations, schedules or remote control when you cannot see the gate, first take all precautions necessary to prevent accidents, such as safety sensors that stop or reverse the gate. Test them regularly.\n\nYou are responsible for how you use the gate with Home Assistant, including any accident that results.\n\nHome Assistant controls the hub through its local API. Read the [API Terms of Use]({terms_url}) before you continue.",
+        "data": {
+          "understood": "I understand and accept this responsibility",
+          "terms": "I agree to the API Terms of Use"
+        }
+      },
+      "default_key": {
+        "title": "The hub uses the default key",
+        "description": "The default key is made from the MAC address, which other devices on your network can see. Anyone on the network can work it out and open the gate, at every security level.",
+        "menu_options": {
+          "new_key": "Change the key (recommended)",
+          "keep_default": "Keep the default key (not recommended)"
+        }
+      },
+      "new_key": {
+        "title": "Choose a new confirmation key",
+        "description": "A random key is filled in. You can replace it with your own. **Save the key somewhere safe**, as Home Assistant does not show it again. Other apps that use the local API need the new key too.",
+        "data": {
+          "confirmation_key": "New confirmation key"
+        },
+        "data_description": {
+          "confirmation_key": "8 to 32 letters, numbers and symbols, without spaces."
+        }
+      },
+      "security_level": {
+        "title": "Choose the security level",
+        "description": "Level 3 is recommended. The level is a setting of the hub, so other apps that use the local API must use the same one.",
+        "data": {
+          "security_level": "Security level"
+        }
+      },
+      "reauth_confirm": {
+        "title": "The hub rejected the key",
+        "description": "The key or security level of IoTHub {name} at {host} was changed, or the hub was reset. Enter its current confirmation key.",
+        "data": {
+          "confirmation_key": "Confirmation key"
+        },
+        "data_description": {
+          "confirmation_key": "Leave empty to use the default key, for example after a reset."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the hub settings",
+        "menu_options": {
+          "security_level": "Change the security level",
+          "new_key": "Change the confirmation key",
+          "connection": "Update the IP address or enter the current key"
+        }
+      },
+      "connection": {
+        "title": "Update the connection",
+        "description": "This does not change the key on the hub.",
+        "data": {
+          "host": "IP address",
+          "confirmation_key": "Current confirmation key"
+        },
+        "data_description": {
+          "host": "Shown in the Digicraft Home app under Settings > Device Management.",
+          "confirmation_key": "Leave empty to keep using the saved key."
+        }
+      }
+    },
+    "error": {
+      "apply_failed": "The hub settings could not be changed. Check that the hub is online and try again.",
+      "busy": "The hub has received too many requests. Wait a minute and try again.",
+      "cannot_connect": "Could not connect. Check the IP address, and that the local API of the hub is on.",
+      "default_key_unknown": "The default key could not be found automatically. Enter it as digicraft- followed by the MAC address, for example digicraft-123456789abc.",
+      "invalid_auth": "The hub did not accept this key.",
+      "invalid_host": "Enter an IP address or hostname.",
+      "invalid_key": "The key must be 8 to 32 letters, numbers and symbols, without spaces.",
+      "is_default_key": "This is the default key. Choose a different one.",
+      "not_accepted": "Select the checkbox to continue."
+    },
+    "abort": {
+      "already_configured": "This hub is already set up.",
+      "already_in_progress": "This hub is already being set up.",
+      "invalid_discovery": "The hub did not send valid discovery information.",
+      "reauth_successful": "The hub is connected again.",
+      "reconfigure_successful": "The hub settings were updated.",
+      "wrong_device": "This address belongs to a different hub."
+    }
+  },
+  "selector": {
+    "security_level": {
+      "options": {
+        "3": "Level 3: Fully encrypted (recommended)",
+        "2": "Level 2: Signed. Others on the network can read commands, but not change them",
+        "1": "Level 1: Key only. Others on the network can read the key and control the gate"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": {
+        "name": "Online"
+      }
+    },
+    "button": {
+      "gate_open": {
+        "name": "Open gate"
+      },
+      "gate_close": {
+        "name": "Close gate"
+      },
+      "gate_stop": {
+        "name": "Stop gate"
+      },
+      "gate_open_left": {
+        "name": "Open left gate"
+      },
+      "gate_open_right": {
+        "name": "Open right gate"
+      },
+      "lamp_on": {
+        "name": "Turn on lamp"
+      },
+      "lamp_off": {
+        "name": "Turn off lamp"
+      },
+      "alarm_on": {
+        "name": "Turn on panic alarm"
+      },
+      "alarm_off": {
+        "name": "Turn off panic alarm"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "The hub rejected the confirmation key. Enter the current key in the integration settings."
+    },
+    "command_failed": {
+      "message": "The command failed: {error}"
+    }
+  }
+}
